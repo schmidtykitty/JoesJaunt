@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Joe's Seattle Jaunt</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@400;500&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap');
+
+:root{
+  --paper:#F2EEE1;
+  --ink:#141310;
+  --yellow:#E9FF3C;
+  --orange:#FF5A1F;
+  --pink:#FF2E7E;
+  --khaki:#C9C2A8;
+  --line: rgba(20,19,16,0.16);
+}
+
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'DM Mono', monospace;
+  font-size:15px;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  position:relative;
+}
+
+body::before{
+  content:"";
+  position:fixed; inset:0;
+  background-image: radial-gradient(var(--ink) 0.6px, transparent 0.6px);
+  background-size:10px 10px;
+  opacity:0.045;
+  pointer-events:none;
+  z-index:0;
+}
+
+a{color:inherit;}
+
+.hero{
+  position:relative;
+  background:var(--yellow);
+  padding: 3.2rem 1.2rem 3.6rem;
+  overflow:hidden;
+  border-bottom:3px solid var(--ink);
+}
+.hero::after{
+  content:"";
+  position:absolute; left:0; right:0; bottom:-1px; height:14px;
+  background-image: linear-gradient(135deg, var(--ink) 25%, transparent 25%), linear-gradient(225deg, var(--ink) 25%, transparent 25%);
+  background-size:14px 14px;
+  background-position: 0 0;
+}
+.hero-title{
+  font-family:'Bebas Neue', sans-serif;
+  font-size: clamp(3.4rem, 15vw, 7.5rem);
+  line-height:0.85;
+  letter-spacing:0.01em;
+  margin:0;
+  text-transform:uppercase;
+}
+.hero-title span{display:block;}
+.stamp{
+  position:absolute;
+  top: 2.2rem; right: 1.4rem;
+  background:var(--orange);
+  color:var(--paper);
+  font-family:'Bebas Neue', sans-serif;
+  font-size:0.95rem;
+  letter-spacing:0.14em;
+  padding:0.55rem 0.8rem;
+  border:2px solid var(--ink);
+  border-radius:50%;
+  transform:rotate(11deg);
+  text-align:center;
+  width:92px; height:92px;
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:3px 3px 0 var(--ink);
+}
+.hero-sub{
+  font-family:'Cormorant Garamond', serif;
+  font-style:italic;
+  font-weight:600;
+  font-size:1.35rem;
+  max-width:32ch;
+  margin-top:1rem;
+}
+.hero-meta{
+  margin-top:1.6rem;
+  font-size:0.78rem;
+  letter-spacing:0.08em;
+  text-transform:uppercase;
+  display:flex;
+  gap:0.6rem;
+  flex-wrap:wrap;
+}
+.hero-meta span{
+  border:1.5px solid var(--ink);
+  padding:0.25rem 0.55rem;
+  background:var(--paper);
+}
+
+.daynav{
+  position:sticky; top:0; z-index:10;
+  display:flex; overflow-x:auto;
+  background:var(--ink);
+  padding:0.6rem 0.8rem;
+  gap:0.5rem;
+  -ms-overflow-style:none; scrollbar-width:none;
+}
+.daynav::-webkit-scrollbar{display:none;}
+.daynav a{
+  flex:0 0 auto;
+  font-family:'Bebas Neue', sans-serif;
+  letter-spacing:0.06em;
+  font-size:0.95rem;
+  color:var(--paper);
+  text-decoration:none;
+  border:1.5px solid var(--paper);
+  padding:0.3rem 0.7rem;
+  white-space:nowrap;
+}
+.daynav a:hover{background:var(--yellow); color:var(--ink); border-color:var(--ink);}
+
+.intro{
+  max-width:640px;
+  margin:2.4rem auto 0.5rem;
+  padding:0 1.2rem;
+  font-family:'Cormorant Garamond', serif;
+  font-style:italic;
+  font-size:1.25rem;
+  position:relative; z-index:1;
+}
+
+main{
+  max-width:680px;
+  margin:0 auto;
+  padding:1.6rem 1rem 2rem;
+  position:relative; z-index:1;
+}
+.day{
+  margin: 2.8rem 0;
+  transform: rotate(var(--tilt, 0deg));
+}
+.tape{
+  width:120px; height:34px;
+  background: rgba(233,255,60,0.75);
+  border:1px solid rgba(20,19,16,0.35);
+  margin: 0 auto -18px;
+  position:relative;
+  transform: rotate(-3deg);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.15);
+}
+.stub{
+  background:var(--paper);
+  border:2px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
+  position:relative;
+}
+.stub-head{
+  background:var(--chip, var(--yellow));
+  padding:1.1rem 1.2rem 1rem;
+  border-bottom:2px dashed var(--ink);
+}
+.eyebrow{
+  font-size:0.72rem;
+  letter-spacing:0.14em;
+  text-transform:uppercase;
+  font-weight:500;
+}
+.stub-head h2{
+  font-family:'Bebas Neue', sans-serif;
+  font-size:2.1rem;
+  letter-spacing:0.02em;
+  margin:0.15rem 0 0.3rem;
+}
+.stub-head .sub{
+  font-family:'Cormorant Garamond', serif;
+  font-style:italic;
+  font-size:1.05rem;
+  margin:0;
+}
+.perforation{
+  height:0;
+  border-top:2px dotted rgba(20,19,16,0.5);
+  margin:0;
+}
+.stub-body{padding:1.1rem 1.2rem 0.4rem;}
+.event{
+  padding:0.9rem 0;
+  border-bottom:1px solid var(--line);
+}
+.event:last-of-type{border-bottom:none;}
+.time{
+  font-weight:500;
+  font-size:0.86rem;
+  letter-spacing:0.03em;
+  background:var(--ink);
+  color:var(--paper);
+  display:inline-block;
+  padding:0.15rem 0.5rem;
+  margin-bottom:0.45rem;
+}
+.activity{
+  font-family:'Bebas Neue', sans-serif;
+  font-size:1.3rem;
+  letter-spacing:0.01em;
+  line-height:1.15;
+  margin-bottom:0.3rem;
+}
+.addr{
+  font-size:0.82rem;
+  opacity:0.75;
+  margin-bottom:0.5rem;
+}
+.addr::before{content:"— ";}
+.note{
+  font-family:'Cormorant Garamond', serif;
+  font-style:italic;
+  font-size:1.08rem;
+  margin:0 0 0.7rem;
+  max-width:52ch;
+}
+.cal-btn{
+  display:inline-block;
+  font-family:'DM Mono', monospace;
+  font-size:0.78rem;
+  letter-spacing:0.04em;
+  text-decoration:none;
+  background:var(--orange);
+  color:var(--paper);
+  border:1.5px solid var(--ink);
+  padding:0.4rem 0.7rem;
+  box-shadow:2px 2px 0 var(--ink);
+  transition:transform 0.1s ease;
+}
+.cal-btn:hover{transform:translate(-1px,-1px); box-shadow:3px 3px 0 var(--ink);}
+.altbox{
+  background:rgba(0,0,0,0.03);
+  border:1px dashed var(--ink);
+  padding:0.8rem 0.9rem;
+  margin:0.6rem 0 1rem;
+  font-size:0.9rem;
+}
+.altbox b{font-family:'Bebas Neue', sans-serif; letter-spacing:0.03em; font-size:1rem;}
+.joe-line{
+  padding:0.9rem 1.2rem 1.1rem;
+  font-size:0.9rem;
+  border-top:2px dashed var(--ink);
+  display:flex; align-items:baseline; gap:0.5rem; flex-wrap:wrap;
+}
+.joe-line .blank{
+  flex:1;
+  min-width:120px;
+  border-bottom:1.5px dotted var(--ink);
+  height:1.1em;
+}
+.joe-block{
+  padding:0.9rem 1.2rem 1.1rem;
+  border-top:2px dashed var(--ink);
+}
+.joe-label{
+  font-size:0.9rem;
+  display:block;
+  margin-bottom:0.4rem;
+}
+.joe-input{
+  width:100%;
+  font-family:'Cormorant Garamond', serif;
+  font-style:italic;
+  font-size:1.1rem;
+  background:transparent;
+  border:none;
+  border-bottom:1.5px dotted var(--ink);
+  padding:0.2rem 0;
+  color:var(--ink);
+  margin-bottom:0.6rem;
+}
+.joe-input:focus{outline:none; border-bottom:1.5px solid var(--ink);}
+.joe-actions{display:flex; gap:0.5rem; flex-wrap:wrap;}
+.joe-btn{
+  font-family:'DM Mono', monospace;
+  font-size:0.75rem;
+  border:1.5px solid var(--ink);
+  background:var(--paper);
+  color:var(--ink);
+  padding:0.35rem 0.6rem;
+  cursor:pointer;
+  box-shadow:2px 2px 0 var(--ink);
+}
+.joe-btn:hover{transform:translate(-1px,-1px); box-shadow:3px 3px 0 var(--ink);}
+.joe-btn:active{transform:translate(1px,1px); box-shadow:0 0 0 var(--ink);}
+.freeblock{
+  text-align:center;
+  font-family:'Cormorant Garamond', serif;
+  font-style:italic;
+  font-size:1.15rem;
+  padding:1.4rem 1.2rem;
+  border:2px dashed var(--ink);
+  margin-top:2.2rem;
+}
+
+footer{
+  max-width:680px;
+  margin:1rem auto 3rem;
+  padding:1.6rem 1.3rem;
+  background:var(--ink);
+  color:var(--paper);
+  position:relative; z-index:1;
+  clip-path: polygon(0 8px, 2% 0, 6% 6px, 10% 0, 14% 6px, 18% 0, 22% 6px, 26% 0, 30% 6px, 34% 0, 38% 6px, 42% 0, 46% 6px, 50% 0, 54% 6px, 58% 0, 62% 6px, 66% 0, 70% 6px, 74% 0, 78% 6px, 82% 0, 86% 6px, 90% 0, 94% 6px, 98% 0, 100% 8px, 100% 100%, 0 100%);
+}
+footer h3{
+  font-family:'Bebas Neue', sans-serif;
+  font-size:1.6rem;
+  letter-spacing:0.03em;
+  margin:0.4rem 0 0.8rem;
+}
+footer ul{margin:0; padding-left:1.1rem; font-size:0.88rem;}
+footer li{margin-bottom:0.5rem;}
+footer .sign{
+  margin-top:1.4rem;
+  font-family:'Cormorant Garamond', serif;
+  font-style:italic;
+  font-size:1.2rem;
+  color:var(--yellow);
+}
+
+@media(prefers-reduced-motion:no-preference){
+  .day{animation: rise 0.5s ease both;}
+  .day:nth-of-type(2){animation-delay:0.03s;}
+}
+@keyframes rise{
+  from{opacity:0; transform:translateY(14px) rotate(var(--tilt,0deg));}
+  to{opacity:1; transform:translateY(0) rotate(var(--tilt,0deg));}
+}
+
+@media(max-width:400px){
+  .stamp{width:76px; height:76px; font-size:0.8rem; top:1.6rem; right:1rem;}
+  .stub{box-shadow:4px 4px 0 var(--ink);}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <h1 class="hero-title"><span>JOE'S</span><span>SEATTLE</span><span>JAUNT</span></h1>
+  <div class="stamp">SEATTLE<br>2026</div>
+  <p class="hero-sub">A suggested route through the city — flowers, coffee, coastlines, and everything in between. Yours to rearrange.</p>
+  <div class="hero-meta">
+    <span>07 – 12 JUL</span>
+    <span>6 DAYS</span>
+    <span>7 NEIGHBORHOODS</span>
+    <span>ALL TIMES 24HR</span>
+  </div>
+</header>
+
+<nav class="daynav">
+  <a href="#tue">TUE 07</a>
+  <a href="#wed">WED 08</a>
+  <a href="#thu">THU 09</a>
+  <a href="#fri">FRI 10</a>
+  <a href="#sat">SAT 11</a>
+  <a href="#sun">SUN 12</a>
+</nav>
+
+<p class="intro">Think of this less as an itinerary and more as a really enthusiastic suggestion box — you've never been here, I have, so I got a head start. Times are military, because holiday brain has enough to do without AM/PM math. See something you like? One tap adds it to your calendar. Got a better idea? I'd love that, actually — type it in below and it'll text me or land on the calendar, whichever you're feeling.</p>
+
+<main>
+
+  <!-- TUESDAY -->
+  <section class="day" id="tue" style="--tilt:-1.1deg; --chip:var(--yellow)">
+    <div class="tape"></div>
+    <div class="stub">
+      <div class="stub-head">
+        <span class="eyebrow">Day 1 · Pioneer Square ♥</span>
+        <h2>TUESDAY, 07 JUL</h2>
+        <p class="sub">You land, get settled, and we meet up.</p>
+      </div>
+      <div class="perforation"></div>
+      <div class="stub-body">
+        <div class="event">
+          <div class="time">2145 – 0045</div>
+          <div class="activity">Jazz Jam + Pool at the Owl 'N Thistle</div>
+          <div class="addr">808 Post Ave, Seattle, WA 98104</div>
+          <p class="note">A weekly tradition since 1997, tucked down a back alley. Casual pub, pool table in the back, no cover.</p>
+          <a class="cal-btn" href="https://www.google.com/calendar/render?action=TEMPLATE&text=Jazz+Jam+%26+Pool+with+Angela&dates=20260708T044500Z/20260708T074500Z&details=Meet+Angela+for+the+weekly+Tuesday+night+jazz+jam+plus+pool+in+the+back+room.+Casual%2C+no+cover.&location=808+Post+Ave%2C+Seattle%2C+WA+98104" target="_blank" rel="noopener">+ Add to Calendar</a>
+        </div>
+      </div>
+      <div class="joe-block">
+        <span class="joe-label">Joe's idea:</span>
+        <input type="text" class="joe-input" id="idea-tue" placeholder="type it here...">
+        <div class="joe-actions">
+          <button class="joe-btn" onclick="ideaToCal('idea-tue','20260707','20260708','Tuesday')">+ Add to Calendar</button>
+          <button class="joe-btn" onclick="ideaToText('idea-tue','Tuesday')">Text Angela</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WEDNESDAY -->
+  <section class="day" id="wed" style="--tilt:1deg; --chip:var(--orange)">
+    <div class="tape"></div>
+    <div class="stub">
+      <div class="stub-head">
+        <span class="eyebrow">Day 2 · Belltown / Seattle Center ♥</span>
+        <h2>WEDNESDAY, 08 JUL</h2>
+        <p class="sub">Angela's in rehearsal until 2100 — golden hour after.</p>
+      </div>
+      <div class="perforation"></div>
+      <div class="stub-body">
+        <div class="event">
+          <div class="time">1800 – 2000</div>
+          <div class="activity">Joe's Team Dinner @ Aerlume</div>
+          <div class="addr">2003 Western Ave, Suite C, Seattle, WA 98121</div>
+          <p class="note">Perched above Elliott Bay, steps from Pike Place — sweeping Sound views and a live-fire menu. Good spot for a work dinner.</p>
+          <a class="cal-btn" href="https://www.google.com/calendar/render?action=TEMPLATE&text=Team+Dinner+at+Aerlume&dates=20260709T010000Z/20260709T030000Z&details=Joe%27s+team+dinner.+Views+of+Elliott+Bay%2C+live-fire+menu%2C+steps+from+Pike+Place.&location=2003+Western+Ave+Suite+C%2C+Seattle%2C+WA+98121" target="_blank" rel="noopener">+ Add to Calendar</a>
+        </div>
+        <div class="event">
+          <div class="time">2100 – 2230</div>
+          <div class="activity">Sunset Walk: Olympic Sculpture Park + Myrtle Edwards Park</div>
+          <div class="addr">2901 Western Ave, Seattle, WA 98121</div>
+          <p class="note">Meet near the Moore Theatre once Angela's out of rehearsal. Look for Ai Weiwei's Zodiac Heads. Sunset's around 2110 — bring a light layer, it's breezy on the water.</p>
+          <a class="cal-btn" href="https://www.google.com/calendar/render?action=TEMPLATE&text=Sunset+Walk+-+Olympic+Sculpture+Park&dates=20260709T040000Z/20260709T053000Z&details=Meet+near+the+Moore+Theatre+once+Angela+is+out+of+rehearsal%2C+then+walk+to+Olympic+Sculpture+Park+%2B+Myrtle+Edwards+Park+to+see+the+Ai+Weiwei+Zodiac+Heads+and+catch+the+sunset.&location=2901+Western+Ave%2C+Seattle%2C+WA+98121" target="_blank" rel="noopener">+ Add to Calendar</a>
+        </div>
+      </div>
+      <div class="joe-block">
+        <span class="joe-label">Joe's idea:</span>
+        <input type="text" class="joe-input" id="idea-wed" placeholder="type it here...">
+        <div class="joe-actions">
+          <button class="joe-btn" onclick="ideaToCal('idea-wed','20260708','20260709','Wednesday')">+ Add to Calendar</button>
+          <button class="joe-btn" onclick="ideaToText('idea-wed','Wednesday')">Text Angela</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- THURSDAY -->
+  <section class="day" id="thu" style="--tilt:-0.8deg; --chip:var(--pink)">
+    <div class="tape"></div>
+    <div class="stub">
+      <div class="stub-head">
+        <span class="eyebrow">Day 3 · Wide Open</span>
+        <h2>THURSDAY, 09 JUL</h2>
+        <p class="sub">Nothing on the books. Spontaneity and fate will be our guides ;)</p>
+      </div>
+      <div class="perforation"></div>
+      <div class="stub-body">
+        <div class="freeblock" style="margin-top:0;">Joe's working till ~1900, Angela's in rehearsal till 2100 — after that, who knows.</div>
+      </div>
+      <div class="joe-block">
+        <span class="joe-label">Joe's idea:</span>
+        <input type="text" class="joe-input" id="idea-thu" placeholder="type it here...">
+        <div class="joe-actions">
+          <button class="joe-btn" onclick="ideaToCal('idea-thu','20260709','20260710','Thursday')">+ Add to Calendar</button>
+          <button class="joe-btn" onclick="ideaToText('idea-thu','Thursday')">Text Angela</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FRIDAY -->
+  <section class="day" id="fri" style="--tilt:0.9deg; --chip:var(--yellow)">
+    <div class="tape"></div>
+    <div class="stub">
+      <div class="stub-head">
+        <span class="eyebrow">Day 4 · Downtown → Capitol Hill → Wallingford ♥</span>
+        <h2>FRIDAY, 10 JUL</h2>
+        <p class="sub">Market morning, DANCE This, and a late-night funk band.</p>
+      </div>
+      <div class="perforation"></div>
+      <div class="stub-body">
+        <div class="event">
+          <div class="time">1000 – 1130</div>
+          <div class="activity">Pike Place Market — fresh flowers + fish throwing</div>
+          <div class="addr">85 Pike St, Seattle, WA 98101</div>
+          <p class="note">Go early, before the tour buses. The flower stalls are unreal, and yes — the fish throwing really happens.</p>
+          <a class="cal-btn" href="https://www.google.com/calendar/render?action=TEMPLATE&text=Pike+Place+Market+-+Flowers+%26+Fish&dates=20260710T170000Z/20260710T183000Z&details=Wander+the+market+for+fresh+flower+bouquets%2C+watch+the+fish+throwing%2C+grab+a+pastry.&location=85+Pike+St%2C+Seattle%2C+WA+98101" target="_blank" rel="noopener">+ Add to Calendar</a>
+        </div>
+        <div class="event">
+          <div class="time">1200 – 1300</div>
+          <div class="activity">Persian Coffee at Open Form</div>
+          <div class="addr">500 E Pike St, Suite 200B, Seattle, WA 98122</div>
+          <p class="note">21+ cafe and gathering space, built around Persian hospitality. Open Fridays noon–1900.</p>
+          <a class="cal-btn" href="https://www.google.com/calendar/render?action=TEMPLATE&text=Persian+Coffee+at+Open+Form&dates=20260710T190000Z/20260710T200000Z&details=Persian+coffee+%2B+treats+at+this+Capitol+Hill+cafe.+21%2B+space%2C+open+til+7pm.&location=500+E+Pike+St+Suite+200B%2C+Seattle%2C+WA+98122" target="_blank" rel="noopener">+ Add to Calendar</a>
+        </div>
+        <div class="event">
+          <div class="time">1830 – 2130</div>
+          <div class="activity">Angela's Show — DANCE This</div>
+          <div class="addr">The Moore Theatre, 1932 2nd Ave, Seattle, WA 98101</div>
+          <p class="note">STG's signature dance program, 28th year. Doors 1830, curtain 1930. Bar available with valid ID, evening show.</p>
+          <a class="cal-btn" href="https://www.google.com/calendar/render?action=TEMPLATE&text=Angela%27s+Show+-+DANCE+This&dates=20260711T013000Z/20260711T043000Z&details=DANCE+This+at+The+Moore+Theatre.+Doors+6%3A30pm%2C+curtain+7%3A30pm.+Seattle+Theatre+Group%27s+signature+dance+program.&location=1932+2nd+Ave%2C+Seattle%2C+WA+98101" target="_blank" rel="noopener">+ Add to Calendar</a>
+        </div>
+        <div class="event">
+          <div class="time">2130 – 2300</div>
+          <div class="activity">Dinner: Xóm (or Terra Plata)</div>
+          <div class="addr">1424 11th Ave, Seattle, WA 98122</div>
+          <p class="note">Xóm — Vietnamese small plates, kitchen open til 2300 on Fridays. Terra Plata (also Cap Hill, rooftop) is the Mediterranean pick if you're feeling that instead.</p>
+          <a class="cal-btn" href="https://www.google.com/calendar/render?action=TEMPLATE&text=Dinner+at+Xom+(or+Terra+Plata)&dates=20260711T043000Z/20260711T060000Z&details=Post-show+dinner.+Xom+%3D+Vietnamese+small+plates%2C+kitchen+til+11pm.+Terra+Plata+%3D+Mediterranean%2Ffarm-to-table+rooftop%2C+great+since+Joe+loves+Mediterranean+food.&location=1424+11th+Ave%2C+Seattle%2C+WA+98122" target="_blank" rel="noopener">+ Add to Calendar</a>
+        </div>
+        <div class="event">
+          <div class="time">2300 – 0100</div>
+          <div class="activity">Shady Bottom Funk Night</div>
+          <div class="addr">2202 N 45th St, Seattle, WA 98103</div>
+          <p class="note">Live funk/soul band at Sea Monster Lounge in Wallingford. $12 cover.</p>
+          <a class="cal-btn" href="https://www.google.com/calendar/render?action=TEMPLATE&text=Shady+Bottom+Funk+Night&dates=20260711T060000Z/20260711T080000Z&details=Live+funk+band+at+Sea+Monster+Lounge+in+Wallingford.+%2412+cover.&location=2202+N+45th+St%2C+Seattle%2C+WA+98103" target="_blank" rel="noopener">+ Add to Calendar</a>
+        </div>
+      </div>
+      <div class="joe-block">
+        <span class="joe-label">Joe's idea:</span>
+        <input type="text" class="joe-input" id="idea-fri" placeholder="type it here...">
+        <div class="joe-actions">
+          <button class="joe-btn" onclick="ideaToCal('idea-fri','20260710','20260711','Friday')">+ Add to Calendar</button>
+          <button class="joe-btn" onclick="ideaToText('idea-fri','Friday')">Text Angela</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SATURDAY -->
+  <section class="day" id="sat" style="--tilt:-1deg; --chip:var(--orange)">
+    <div class="tape"></div>
+    <div class="stub">
+      <div class="stub-head">
+        <span class="eyebrow">Day 5 · Montlake → Fremont → Home</span>
+        <h2>SATURDAY, 11 JUL</h2>
+        <p class="sub">Angela's building tiny houses 0900–1200. Two options for your morning:</p>
+      </div>
+      <div class="perforation"></div>
+      <div class="stub-body">
+        <div class="altbox"><b>OPTION A —</b> Sleep in til 1300 😴</div>
+        <div class="event">
+          <div class="time">1000 – 1130</div>
+          <div class="activity">OPTION B: UW Arboretum Walking Tour (free, guided)</div>
+          <div class="addr">2300 Arboretum Dr E, Seattle, WA 98112</div>
+          <p class="note">Confirmed for Sat 11 Jul, 1000–1130.</p>
+          <a class="cal-btn" href="https://www.google.com/calendar/render?action=TEMPLATE&text=UW+Arboretum+Walking+Tour&dates=20260711T170000Z/20260711T183000Z&details=Free+guided+walking+tour+of+Washington+Park+Arboretum.+Angela+is+building+tiny+houses+9am-12pm+today+so+this+is+solo+or+optional.&location=2300+Arboretum+Dr+E%2C+Seattle%2C+WA+98112" target="_blank" rel="noopener">+ Add to Calendar</a>
+        </div>
+        <div class="event">
+          <div class="time">1145 – 1300</div>
+          <div class="activity">Coffee + treat: Oxbow (or Volunteer Park Cafe)</div>
+          <div class="addr">2307 24th Ave E, Seattle, WA 98112</div>
+          <p class="note">Oxbow's right by the Arboretum in Montlake — bagels + coffee. Volunteer Park Cafe is the Cap Hill alt if you'd rather stay central.</p>
+          <a class="cal-btn" href="https://www.google.com/calendar/render?action=TEMPLATE&text=Coffee+%2B+Treat+at+Oxbow&dates=20260711T184500Z/20260711T200000Z&details=Bagels%2C+pastries%2C+coffee+in+Montlake%2C+right+near+the+Arboretum.+Volunteer+Park+Cafe+is+a+good+alt.&location=2307+24th+Ave+E%2C+Seattle%2C+WA+98112" target="_blank" rel="noopener">+ Add to Calendar</a>
+        </div>
+        <div class="altbox"><b>ALT, anytime today —</b> Seattle Central Library, 1000 4th Ave. The famous Rem Koolhaas building — genuinely wild architecture, worth 30 minutes even if you're not a library person.
+          <br><a class="cal-btn" style="margin-top:0.5rem;" href="https://www.google.com/calendar/render?action=TEMPLATE&text=Seattle+Central+Library+(Rem+Koolhaas)&dates=20260711T180000Z/20260711T193000Z&details=Alt+option+-+see+the+famous+Rem+Koolhaas-designed+Central+Library%2C+a+Seattle+architecture+icon.&location=1000+4th+Ave%2C+Seattle%2C+WA+98104" target="_blank" rel="noopener">+ Add to Calendar</a>
+        </div>
+        <div class="event">
+          <div class="time">1400 – 1630 ⚽</div>
+          <div class="activity">England vs Norway (World Cup Quarterfinal) @ The George & Dragon Pub</div>
+          <div class="addr">206 N 36th St, Seattle, WA 98103 (Fremont)</div>
+          <p class="note">Real British pub since 1995, 24 taps, screens everywhere. Angela can meet you there ◡̈ — heads up, knockout matches can run long if it goes to extra time or penalties.</p>
+          <a class="cal-btn" href="https://www.google.com/calendar/render?action=TEMPLATE&text=England+vs+Norway+-+World+Cup+QF+%40+George+%26+Dragon&dates=20260711T210000Z/20260711T233000Z&details=World+Cup+quarterfinal%2C+kickoff+10pm+BST+%2F+2pm+Seattle+time.+Watch+at+The+George+%26+Dragon%2C+a+proper+British+pub+in+Fremont.+Angela+will+meet+Joe+there.&location=206+N+36th+St%2C+Seattle%2C+WA+98103" target="_blank" rel="noopener">+ Add to Calendar</a>
+        </div>
+        <div class="event">
+          <div class="time">1800 – 2100</div>
+          <div class="activity">Grocery Run @ Central Co-op + Cook Dinner at Angela's 🏠</div>
+          <div class="addr">1600 E Madison St, Seattle, WA 98122 (Capitol Hill)</div>
+          <p class="note">Menu TBD together. Then Shaolin Soccer — torrented, obviously.</p>
+          <a class="cal-btn" href="https://www.google.com/calendar/render?action=TEMPLATE&text=Grocery+Run+%2B+Cook+Dinner+at+Angela%27s&dates=20260712T010000Z/20260712T040000Z&details=Grocery+run+at+Central+Co-op%2C+pick+a+menu+together%2C+cook%2C+then+watch+Shaolin+Soccer+(torrented%2C+obviously).&location=1600+E+Madison+St%2C+Seattle%2C+WA+98122" target="_blank" rel="noopener">+ Add to Calendar</a>
+        </div>
+        <div class="event">
+          <div class="time">2200 – 0100</div>
+          <div class="activity">Disco Dust at Kremwerk</div>
+          <div class="addr">1809 Minor Ave, Seattle, WA 98101</div>
+          <p class="note">All-vinyl disco night in the Cherry Room. Confirmed for 11–12 Jul, 2026.</p>
+          <a class="cal-btn" href="https://www.google.com/calendar/render?action=TEMPLATE&text=Disco+Dust+at+Kremwerk&dates=20260712T050000Z/20260712T080000Z&details=All-vinyl+disco+night+ft.+Eddie+Logix%2C+in+the+Cherry+Room.+Confirmed+for+July+11-12%2C+2026.&location=1809+Minor+Ave%2C+Seattle%2C+WA+98101" target="_blank" rel="noopener">+ Add to Calendar</a>
+        </div>
+      </div>
+      <div class="joe-block">
+        <span class="joe-label">Joe's idea:</span>
+        <input type="text" class="joe-input" id="idea-sat" placeholder="type it here...">
+        <div class="joe-actions">
+          <button class="joe-btn" onclick="ideaToCal('idea-sat','20260711','20260712','Saturday')">+ Add to Calendar</button>
+          <button class="joe-btn" onclick="ideaToText('idea-sat','Saturday')">Text Angela</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUNDAY -->
+  <section class="day" id="sun" style="--tilt:1.1deg; --chip:var(--pink)">
+    <div class="tape"></div>
+    <div class="stub">
+      <div class="stub-head">
+        <span class="eyebrow">Day 6 · Ballard — Your Choice!</span>
+        <h2>SUNDAY, 12 JUL</h2>
+        <p class="sub">Anything on your list? These are just suggested options — including hot AM yoga if you're open to it ◡̈</p>
+      </div>
+      <div class="perforation"></div>
+      <div class="stub-body">
+        <div class="event">
+          <div class="time">0830 – 0930 (suggested)</div>
+          <div class="activity">Hot Yoga @ CorePower Yoga Ballard</div>
+          <div class="addr">1455 NW Leary Way, Seattle, WA 98107</div>
+          <p class="note">Heated vinyasa or sculpt, whichever's on the schedule. Right in Ballard, easy walk to the market after.</p>
+          <a class="cal-btn" href="https://www.google.com/calendar/render?action=TEMPLATE&text=Hot+Yoga+-+CorePower+Ballard&dates=20260712T153000Z/20260712T163000Z&details=Suggested+hot+yoga+class+before+the+Ballard+Farmers+Market.+Optional%2C+Joe%27s+choice.&location=1455+NW+Leary+Way%2C+Seattle%2C+WA+98107" target="_blank" rel="noopener">+ Add to Calendar</a>
+        </div>
+        <div class="event">
+          <div class="time">1000 – 1200</div>
+          <div class="activity">Ballard Farmers Market</div>
+          <div class="addr">Ballard Ave NW & Vernon Pl NW, Seattle, WA 98107</div>
+          <p class="note">Flowers, produce, local makers.</p>
+          <a class="cal-btn" href="https://www.google.com/calendar/render?action=TEMPLATE&text=Ballard+Farmers+Market&dates=20260712T170000Z/20260712T190000Z&details=Browse+produce%2C+flowers%2C+and+local+makers+in+the+heart+of+Ballard.&location=Ballard+Ave+NW+%26+Vernon+Pl+NW%2C+Seattle%2C+WA+98107" target="_blank" rel="noopener">+ Add to Calendar</a>
+        </div>
+        <div class="event">
+          <div class="time">1230 – 1430</div>
+          <div class="activity">Golden Gardens Beach (or Carkeek Park)</div>
+          <div class="addr">8498 Seaview Pl NW, Seattle, WA 98117</div>
+          <p class="note">Beach + mountain views at Golden Gardens. Carkeek's the wooded, salmon-stream alt if you want trees over sand. Kept short today to leave time before the airport.</p>
+          <a class="cal-btn" href="https://www.google.com/calendar/render?action=TEMPLATE&text=Golden+Gardens+Beach&dates=20260712T193000Z/20260712T213000Z&details=Beach+time+with+Puget+Sound+%2B+mountain+views.+Carkeek+Park+is+a+forested+alt+with+a+beach+of+its+own.&location=8498+Seaview+Pl+NW%2C+Seattle%2C+WA+98117" target="_blank" rel="noopener">+ Add to Calendar</a>
+        </div>
+        <div class="event">
+          <div class="time">1500 ✈️</div>
+          <div class="activity">Joe Heads to the Airport</div>
+          <div class="addr">Seattle–Tacoma International Airport (SEA)</div>
+          <p class="note">Flight at 1700 — worth double-checking the confirmation, 2 hours is a normal domestic buffer but tight if Sunday traffic on I-5 is heavy.</p>
+          <a class="cal-btn" href="https://www.google.com/calendar/render?action=TEMPLATE&text=Head+to+SEA+Airport&dates=20260712T220000Z/20260712T230000Z&details=Leave+for+the+airport.+Flight+at+1700+-+confirm+exact+time+%2B+terminal.&location=Seattle-Tacoma+International+Airport" target="_blank" rel="noopener">+ Add to Calendar</a>
+        </div>
+      </div>
+      <div class="joe-block">
+        <span class="joe-label">Joe's idea:</span>
+        <input type="text" class="joe-input" id="idea-sun" placeholder="type it here...">
+        <div class="joe-actions">
+          <button class="joe-btn" onclick="ideaToCal('idea-sun','20260712','20260713','Sunday')">+ Add to Calendar</button>
+          <button class="joe-btn" onclick="ideaToText('idea-sun','Sunday')">Text Angela</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <span class="eyebrow" style="opacity:0.7;">Before you pack</span>
+  <h3>PRACTICAL NOTES</h3>
+  <ul>
+    <li>Sunny most of the week (upper 70s–80s), cloudier Wed/Thu — pack a layer for evenings near the water.</li>
+    <li>Comfy walking shoes. We're covering Pioneer Square, Belltown, Capitol Hill, Montlake, Fremont, Wallingford, and Ballard.</li>
+    <li>All of this is flexible — swap, skip, add. See you Tuesday.</li>
+  </ul>
+  <p class="sign">— Angela ◡̈</p>
+</footer>
+
+
+<script>
+function ideaToCal(inputId, startDate, endDate, dayLabel){
+  var el = document.getElementById(inputId);
+  var val = (el.value || '').trim();
+  if(!val){ el.focus(); return; }
+  var text = encodeURIComponent("Joe's idea: " + val);
+  var details = encodeURIComponent(dayLabel + " — " + val);
+  var url = "https://www.google.com/calendar/render?action=TEMPLATE&text=" + text +
+            "&dates=" + startDate + "/" + endDate + "&details=" + details;
+  window.open(url, "_blank");
+}
+function ideaToText(inputId, dayLabel){
+  var el = document.getElementById(inputId);
+  var val = (el.value || '').trim();
+  if(!val){ el.focus(); return; }
+  var body = encodeURIComponent(dayLabel + " idea: " + val);
+  window.location.href = "sms:?&body=" + body;
+}
+</script>
+</body>
+</html>
