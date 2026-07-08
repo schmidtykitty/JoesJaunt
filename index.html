@@ -14,6 +14,7 @@
   --orange:#FF5A1F;
   --pink:#FF2E7E;
   --khaki:#C9C2A8;
+  --cat:#9C9C93;
   --line: rgba(20,19,16,0.16);
 }
 
@@ -343,6 +344,23 @@ footer .sign{
   .stamp{width:76px; height:76px; font-size:0.8rem; top:1.6rem; right:1rem;}
   .stub{box-shadow:4px 4px 0 var(--ink);}
 }
+
+.cat-corner{
+  position:absolute;
+  right:1rem; bottom:0.9rem;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  opacity:0.85;
+}
+.cat-corner svg{width:52px; height:auto;}
+.cat-meow{
+  font-family:'Cormorant Garamond', serif;
+  font-style:italic;
+  font-size:0.85rem;
+  color:var(--yellow);
+  margin-top:-0.2rem;
+}
 </style>
 </head>
 <body>
@@ -444,13 +462,13 @@ footer .sign{
     <div class="tape"></div>
     <div class="stub">
       <div class="stub-head">
-        <span class="eyebrow">Day 3 · Wide Open</span>
+        <span class="eyebrow">Day 3 · Joe's Free Day</span>
         <h2>THURSDAY, 09 JUL</h2>
         <p class="sub">Nothing on the books. Spontaneity and fate will be our guides ;)</p>
       </div>
       <div class="perforation"></div>
       <div class="stub-body">
-        <div class="freeblock" style="margin-top:0;">Joe's working till ~1900, Angela's in rehearsal till 2100 — after that, who knows.</div>
+        <div class="freeblock" style="margin-top:0;">Yours to explore solo — a breather felt right, especially with the show tomorrow. Go find something. Report back.</div>
       </div>
       <div class="joe-block">
         <span class="joe-label">Joe's idea:</span>
@@ -470,7 +488,7 @@ footer .sign{
       <div class="stub-head">
         <span class="eyebrow">Day 4 · Downtown → Capitol Hill → Wallingford ♥</span>
         <h2>FRIDAY, 10 JUL</h2>
-        <p class="sub">Market morning, DANCE This, and a late-night funk band.</p>
+        <p class="sub">Market morning, DANCE This, and questionable karaoke choices.</p>
       </div>
       <div class="perforation"></div>
       <div class="stub-body">
@@ -503,11 +521,11 @@ footer .sign{
           <a class="cal-btn" href="https://www.google.com/calendar/render?action=TEMPLATE&text=Dinner+at+Xom+(or+Terra+Plata)&dates=20260711T043000Z/20260711T060000Z&details=Post-show+dinner.+Xom+%3D+Vietnamese+small+plates%2C+kitchen+til+11pm.+Terra+Plata+%3D+Mediterranean%2Ffarm-to-table+rooftop%2C+great+since+Joe+loves+Mediterranean+food.&location=1424+11th+Ave%2C+Seattle%2C+WA+98122" target="_blank" rel="noopener">+ Add to Calendar</a>
         </div>
         <div class="event">
-          <div class="time">2300 – 0100</div>
-          <div class="activity">Shady Bottom Funk Night</div>
-          <div class="addr">2202 N 45th St, Seattle, WA 98103</div>
-          <p class="note">Live funk/soul band at Sea Monster Lounge in Wallingford. $12 cover.</p>
-          <a class="cal-btn" href="https://www.google.com/calendar/render?action=TEMPLATE&text=Shady+Bottom+Funk+Night&dates=20260711T060000Z/20260711T080000Z&details=Live+funk+band+at+Sea+Monster+Lounge+in+Wallingford.+%2412+cover.&location=2202+N+45th+St%2C+Seattle%2C+WA+98103" target="_blank" rel="noopener">+ Add to Calendar</a>
+          <div class="time">2245 – late</div>
+          <div class="activity">Karaoke at Bush Garden</div>
+          <div class="addr">714 S King St, Seattle, WA 98104 (Chinatown-International District)</div>
+          <p class="note">Seattle's legendary karaoke bar, running since the 1970s and reopened in 2026 at this new spot. 21+ after 9pm, open til 1:30am. Pick your song wisely.</p>
+          <a class="cal-btn" href="https://www.google.com/calendar/render?action=TEMPLATE&text=Karaoke+at+Bush+Garden&dates=20260711T054500Z/20260711T080000Z&details=Seattle%27s+legendary+karaoke+bar%2C+reopened+2026.+21%2B+after+9pm%2C+open+til+1%3A30am.&location=714+S+King+St%2C+Seattle%2C+WA+98104" target="_blank" rel="noopener">+ Add to Calendar</a>
         </div>
       </div>
       <div class="joe-block">
@@ -590,30 +608,36 @@ footer .sign{
       <div class="stub-head">
         <span class="eyebrow">Day 6 · Ballard — Your Choice!</span>
         <h2>SUNDAY, 12 JUL</h2>
-        <p class="sub">Anything on your list? These are just suggested options — including hot AM yoga if you're open to it ◡̈</p>
+        <p class="sub">Anything on your list? These are just suggested options — croissants, a sweat session, flowers, the beach.</p>
       </div>
       <div class="perforation"></div>
       <div class="stub-body">
         <div class="event">
-          <div class="time">0830 – 0930 (suggested)</div>
-          <div class="activity">Hot Yoga @ CorePower Yoga Ballard</div>
-          <div class="addr">1455 NW Leary Way, Seattle, WA 98107</div>
-          <p class="note">Heated vinyasa or sculpt, whichever's on the schedule. Right in Ballard, easy walk to the market after.</p>
-          <a class="cal-btn" href="https://www.google.com/calendar/render?action=TEMPLATE&text=Hot+Yoga+-+CorePower+Ballard&dates=20260712T153000Z/20260712T163000Z&details=Suggested+hot+yoga+class+before+the+Ballard+Farmers+Market.+Optional%2C+Joe%27s+choice.&location=1455+NW+Leary+Way%2C+Seattle%2C+WA+98107" target="_blank" rel="noopener">+ Add to Calendar</a>
+          <div class="time">1015 (optional)</div>
+          <div class="activity">Croissants @ Bakery Nouveau</div>
+          <div class="addr">137 15th Ave E, Seattle, WA 98112 (Capitol Hill)</div>
+          <p class="note">Worth flagging: no Ballard location, this is the Capitol Hill shop. Their twice-baked almond croissant is the move. If you'd rather stay local to Ballard, Larsen's Original Bakery (8000 24th Ave NW) is the Scandinavian-pastry alt right in the neighborhood.</p>
+          <a class="cal-btn" href="https://www.google.com/calendar/render?action=TEMPLATE&text=Croissants+at+Bakery+Nouveau&dates=20260712T171500Z/20260712T180000Z&details=Optional+stop+for+pastries.+Capitol+Hill+location%2C+twice-baked+almond+croissant+recommended.&location=137+15th+Ave+E%2C+Seattle%2C+WA+98112" target="_blank" rel="noopener">+ Add to Calendar</a>
         </div>
         <div class="event">
-          <div class="time">1000 – 1200</div>
+          <div class="time">1100 – 1200</div>
+          <div class="activity">Yoga or Pilates — Joe picks his poison ;)</div>
+          <p class="note">Whatever's around and open, wherever he wants to book it. His call entirely.</p>
+          <a class="cal-btn" href="https://www.google.com/calendar/render?action=TEMPLATE&text=Yoga+or+Pilates+(Joe%27s+pick)&dates=20260712T180000Z/20260712T190000Z&details=Joe%27s+choice+of+studio+-+yoga+or+pilates%2C+wherever+he+wants+to+book." target="_blank" rel="noopener">+ Add to Calendar</a>
+        </div>
+        <div class="event">
+          <div class="time">1215 – 1345</div>
           <div class="activity">Ballard Farmers Market</div>
           <div class="addr">Ballard Ave NW & Vernon Pl NW, Seattle, WA 98107</div>
           <p class="note">Flowers, produce, local makers.</p>
-          <a class="cal-btn" href="https://www.google.com/calendar/render?action=TEMPLATE&text=Ballard+Farmers+Market&dates=20260712T170000Z/20260712T190000Z&details=Browse+produce%2C+flowers%2C+and+local+makers+in+the+heart+of+Ballard.&location=Ballard+Ave+NW+%26+Vernon+Pl+NW%2C+Seattle%2C+WA+98107" target="_blank" rel="noopener">+ Add to Calendar</a>
+          <a class="cal-btn" href="https://www.google.com/calendar/render?action=TEMPLATE&text=Ballard+Farmers+Market&dates=20260712T191500Z/20260712T204500Z&details=Browse+produce%2C+flowers%2C+and+local+makers+in+the+heart+of+Ballard.&location=Ballard+Ave+NW+%26+Vernon+Pl+NW%2C+Seattle%2C+WA+98107" target="_blank" rel="noopener">+ Add to Calendar</a>
         </div>
         <div class="event">
-          <div class="time">1230 – 1430</div>
+          <div class="time">1400 – 1445</div>
           <div class="activity">Golden Gardens Beach (or Carkeek Park)</div>
           <div class="addr">8498 Seaview Pl NW, Seattle, WA 98117</div>
           <p class="note">Beach + mountain views at Golden Gardens. Carkeek's the wooded, salmon-stream alt if you want trees over sand. Kept short today to leave time before the airport.</p>
-          <a class="cal-btn" href="https://www.google.com/calendar/render?action=TEMPLATE&text=Golden+Gardens+Beach&dates=20260712T193000Z/20260712T213000Z&details=Beach+time+with+Puget+Sound+%2B+mountain+views.+Carkeek+Park+is+a+forested+alt+with+a+beach+of+its+own.&location=8498+Seaview+Pl+NW%2C+Seattle%2C+WA+98117" target="_blank" rel="noopener">+ Add to Calendar</a>
+          <a class="cal-btn" href="https://www.google.com/calendar/render?action=TEMPLATE&text=Golden+Gardens+Beach&dates=20260712T210000Z/20260712T214500Z&details=Beach+time+with+Puget+Sound+%2B+mountain+views.+Carkeek+Park+is+a+forested+alt+with+a+beach+of+its+own.&location=8498+Seaview+Pl+NW%2C+Seattle%2C+WA+98117" target="_blank" rel="noopener">+ Add to Calendar</a>
         </div>
         <div class="event">
           <div class="time">1500 ✈️</div>
@@ -636,7 +660,7 @@ footer .sign{
 
 </main>
 
-<footer>
+<footer style="position:relative;">
   <span class="eyebrow" style="opacity:0.7;">Before you pack</span>
   <h3>PRACTICAL NOTES</h3>
   <ul>
@@ -645,8 +669,20 @@ footer .sign{
     <li>All of this is flexible — swap, skip, add. See you Tuesday.</li>
   </ul>
   <p class="sign">— Angela ◡̈</p>
-</footer>
 
+  <div class="cat-corner">
+    <svg viewBox="0 0 90 80" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M20 55 Q18 30 32 24 L28 10 L40 22 Q45 20 50 22 L62 10 L58 24 Q72 30 70 55 Q70 68 45 68 Q20 68 20 55 Z"
+            fill="none" stroke="var(--yellow)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+      <path d="M36 42 q2 4 0 7" fill="none" stroke="var(--yellow)" stroke-width="2" stroke-linecap="round"/>
+      <path d="M54 42 q-2 4 0 7" fill="none" stroke="var(--yellow)" stroke-width="2" stroke-linecap="round"/>
+      <path d="M42 52 q3 3 6 0" fill="none" stroke="var(--yellow)" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M20 50 L6 47 M20 54 L6 56 M70 50 L84 47 M70 54 L84 56" stroke="var(--yellow)" stroke-width="1.2" stroke-linecap="round" opacity="0.8"/>
+      <path d="M70 55 Q80 55 78 40" fill="none" stroke="var(--yellow)" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+    <span class="cat-meow">meow.</span>
+  </div>
+</footer>
 
 <script>
 function ideaToCal(inputId, startDate, endDate, dayLabel){
